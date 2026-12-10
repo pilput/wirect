@@ -12,7 +12,21 @@ env:
   IMAGE_NAME: cecep31/wirect
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test
+
   build-and-push:
+    needs: test
     runs-on: ubuntu-latest
 
     steps:
